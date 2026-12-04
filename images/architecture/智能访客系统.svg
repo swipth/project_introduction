@@ -3,7 +3,7 @@
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2f6fe4"/></marker></defs>
 <rect width="1280" height="376" fill="#f4f7fb"/>
 <text x="640" y="42" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#10233f">智能访客系统 · 架构</text>
-<text x="640" y="70" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#5c6b80">预约、现场核验和通行记录走同一套访客服务。外部预约与内部管理共用认证和网关。</text>
+<text x="640" y="70" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#5c6b80">预约、考试和签到走同一套访客服务。管理端助手只读统计并起草说明，不代替审批和签到。</text>
 <rect x="36" y="108" width="210" height="224" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
 <rect x="36" y="108" width="210" height="8" rx="4" fill="#0f766e"/>
 <text x="141" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0f766e">使用入口</text>

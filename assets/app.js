@@ -3,6 +3,7 @@ const systemsData = [
     title: "千寻智能体平台",
     path: "千寻智能体平台",
     flagship: true,
+    ai: true,
     architecture: "architecture/千寻智能体平台.svg",
     architectureNote: "按一次问答展开：企微或千寻 Web 进入，经统一认证和网关，再按意图进入 Skill、问数或知识库。",
     images: [
@@ -14,18 +15,86 @@ const systemsData = [
     modules: []
   },
   {
+    title: "AI 网关",
+    path: "AI网关",
+    ai: true,
+    architecture: "architecture/AI网关.svg",
+    architectureNote: "千寻和各业务助手共用这一层调用模型。账号池保管上游密钥，智能路由、配额和合规在发出去之前完成。",
+    images: [
+      { file: "AI网关/ui-overview.png", caption: "概览：请求、Token 用量和活跃用户" },
+      { file: "AI网关/ui-accounts.png", caption: "账号池：对话、向量和重排上游账号" },
+      { file: "AI网关/ui-model-groups.png", caption: "模型组：按协议把模型编成可调用分组" },
+      { file: "AI网关/ui-routing.png", caption: "智能路由：样本打标，相似度不够时按长度回退" },
+      { file: "AI网关/ui-compliance.png", caption: "内容合规：拦截或审计敏感词" },
+      { file: "AI网关/ui-masking.png", caption: "内容脱敏：请求发出前按规则处理敏感信息" }
+    ],
+    modules: []
+  },
+  {
+    title: "业务 API 网关",
+    path: "业务API网关",
+    architecture: "architecture/业务API网关.svg",
+    architectureNote: "业务请求先到这里。网关校验 SSO 凭证，注入用户身份，再按路由转发到设备、访客、文件、消息等服务。",
+    images: [
+      { file: "业务API网关/workbench.png", caption: "管理台：服务路由、限流熔断、请求追踪和运行观测" }
+    ],
+    modules: []
+  },
+  {
+    title: "CRM 客户关系",
+    path: "CRM客户关系",
+    ai: true,
+    architecture: "architecture/CRM客户关系.svg",
+    architectureNote: "线索、客户、商机和回款在 CRM。页内助手和只读 MCP 用同一套规则结果，模型只改写结论和话术。",
+    images: [
+      { file: "CRM客户关系/ui-workbench.png", caption: "工作台：今日行动、逾期跟进和待回款" },
+      { file: "CRM客户关系/ui-dashboard.png", caption: "仪表盘：合同、回款和线索来源" },
+      { file: "CRM客户关系/ui-leads.png", caption: "线索：按规则计算优先跟进" },
+      { file: "CRM客户关系/ui-customers.png", caption: "客户：待回访名单" },
+      { file: "CRM客户关系/ui-opportunities.png", caption: "商机：赢单风险和阶段" },
+      { file: "CRM客户关系/ui-assistant.png", caption: "AI 助手：按规则结果写今日行动，不直接改业务" }
+    ],
+    modules: []
+  },
+  {
+    title: "PLM 产品全生命周期",
+    path: "PLM产品全生命周期",
+    ai: true,
+    architecture: "architecture/PLM产品全生命周期.svg",
+    architectureNote: "文档、物料、BOM 和变更先算出事实。PLM 助手据此起草分类、评审意见、影响说明和通知，保存仍由人确认。",
+    images: [
+      { file: "PLM产品全生命周期/ui-home.png", caption: "工作台：文档、物料、在途变更和工单" },
+      { file: "PLM产品全生命周期/ui-change.png", caption: "变更列表：草稿中的工程变更" },
+      { file: "PLM产品全生命周期/ui-cad.png", caption: "CAD 属性映射：来源属性对应物料字段" },
+      { file: "PLM产品全生命周期/ui-assistant.png", caption: "通知草稿：按变更事实生成说明，不批准、不升版" }
+    ],
+    modules: []
+  },
+  {
+    title: "SRM 供应商关系",
+    path: "SRM供应商关系",
+    architecture: "architecture/SRM供应商关系.svg",
+    architectureNote: "内部采购和供应商门户分开登录。寻源报价开标前密封，绩效和风险按规则预警，这一层当前不调用模型。",
+    images: [
+      { file: "SRM供应商关系/ui-dashboard.png", caption: "工作台：供应商、询价、订单和待处理预警" },
+      { file: "SRM供应商关系/ui-suppliers.png", caption: "供应商档案：状态、等级和是否允许下单" },
+      { file: "SRM供应商关系/ui-rfq.png", caption: "询比价：报价在开标前保持密封" },
+      { file: "SRM供应商关系/ui-orders.png", caption: "采购订单：发布和确认交期" },
+      { file: "SRM供应商关系/ui-alerts.png", caption: "风险预警：按规则扫描资质和征信，不调用模型" }
+    ],
+    modules: []
+  },
+  {
     title: "sso单点登录系统",
     path: "sso单点登录系统",
     architecture: "architecture/sso单点登录系统.svg",
-    architectureNote: "各业务系统共用同一套登录。认证中心签发凭证，网关校验后把身份交给下游。",
+    architectureNote: "千寻和各业务系统共用这一套登录。认证中心签发凭证，业务网关校验后把身份交给下游。",
     images: [
-      "sso单点登录系统/ScreenShot_2026-04-09_132149_705.png",
-      "sso单点登录系统/ScreenShot_2026-04-09_132229_427.png",
-      "sso单点登录系统/ScreenShot_2026-04-09_132249_598.png",
-      "sso单点登录系统/ScreenShot_2026-04-09_132446_210.png",
-      "sso单点登录系统/ScreenShot_2026-04-09_132649_178.png",
-      "sso单点登录系统/login.png",
-      "sso单点登录系统/workbench.png"
+      { file: "sso单点登录系统/ui-dashboard.png", caption: "工作台：注册客户端、用户、授权和今日登录" },
+      { file: "sso单点登录系统/ui-clients.png", caption: "客户端：各业务系统的应用标识与状态" },
+      { file: "sso单点登录系统/ui-grants.png", caption: "应用授权：用户可以进入哪些系统" },
+      { file: "sso单点登录系统/ui-audit.png", caption: "登录审计：登录结果、方式和来源" },
+      { file: "sso单点登录系统/ui-login.jpg", caption: "统一登录页：邮箱、手机号和账号登录" }
     ],
     modules: []
   },
@@ -47,34 +116,29 @@ const systemsData = [
     title: "工具插件系统",
     path: "工具插件系统",
     architecture: "architecture/工具插件系统.svg",
-    architectureNote: "文件与消息作为可复用能力，经统一认证和网关提供给各业务系统。",
+    architectureNote: "文件保存业务资料和知识附件，消息把通知送到企微和邮件。助手生成的草稿由人确认后，才经消息发出。",
     images: [],
     modules: [
       {
         title: "文件管理",
         path: "工具插件系统/文件管理",
         images: [
-          "工具插件系统/文件管理/ScreenShot_2026-04-09_135139_250.png",
-          "工具插件系统/文件管理/ScreenShot_2026-04-09_135151_938.png",
-          "工具插件系统/文件管理/ScreenShot_2026-04-09_135159_676.png",
-          "工具插件系统/文件管理/ScreenShot_2026-04-09_135205_034.png",
-          "工具插件系统/文件管理/ScreenShot_2026-04-09_135228_432.png",
-          "工具插件系统/文件管理/ScreenShot_2026-04-09_135235_464.png",
-          "工具插件系统/文件管理/ScreenShot_2026-04-09_135242_147.png"
+          { file: "工具插件系统/文件管理/ui-dashboard.png", caption: "工作台：本地、RustFS、MinIO 和 OSS 的文件数量与入口" },
+          { file: "工具插件系统/文件管理/ui-local.png", caption: "本地文件：上传、预览和按目录查看" },
+          { file: "工具插件系统/文件管理/ui-oss.png", caption: "OSS 存储：按路径浏览对象，可上传和下载" },
+          { file: "工具插件系统/文件管理/ui-share.png", caption: "文件分享：有效期、下载次数和分享链接" },
+          { file: "工具插件系统/文件管理/ui-preview.png", caption: "文件预览：图片与 Office 文件，可查看元数据" }
         ]
       },
       {
         title: "消息发送平台",
         path: "工具插件系统/消息发送平台",
         images: [
-          "工具插件系统/消息发送平台/ScreenShot_2026-04-09_135330_133.png",
-          "工具插件系统/消息发送平台/ScreenShot_2026-04-09_135341_785.png",
-          "工具插件系统/消息发送平台/ScreenShot_2026-04-09_135350_150.png",
-          "工具插件系统/消息发送平台/ScreenShot_2026-04-09_135403_011.png",
-          "工具插件系统/消息发送平台/ScreenShot_2026-04-09_135410_395.png",
-          "工具插件系统/消息发送平台/ScreenShot_2026-04-09_135422_716.png",
-          "工具插件系统/消息发送平台/ScreenShot_2026-04-09_135430_591.png",
-          "工具插件系统/消息发送平台/ScreenShot_2026-04-09_135438_527.png"
+          { file: "工具插件系统/消息发送平台/ui-dashboard.png", caption: "工作台：企微、邮件、短信和近 7 日发送情况" },
+          { file: "工具插件系统/消息发送平台/ui-wecom.png", caption: "企微发送：选择应用、接收人和正文后再发出" },
+          { file: "工具插件系统/消息发送平台/ui-templates.png", caption: "模板中心：按应用维护文本、Markdown 和卡片模板" },
+          { file: "工具插件系统/消息发送平台/ui-scenes.png", caption: "场景模板：登录验证、告警等场景对应短信或邮件" },
+          { file: "工具插件系统/消息发送平台/ui-email.png", caption: "邮件发送：选择发件账号和模板，右侧是最近发送结果" }
         ]
       }
     ]
@@ -82,29 +146,29 @@ const systemsData = [
   {
     title: "智能访客系统",
     path: "智能访客系统",
+    ai: true,
     architecture: "architecture/智能访客系统.svg",
-    architectureNote: "公众号预约和现场管理进入同一套访客服务，覆盖审核、考试、签到和历史记录。",
+    architectureNote: "预约、考试和签到在同一套访客服务。管理端助手只读人数和风险，起草审批摘要、拒绝说明和考试题，不代替签到。",
     images: [
-      "智能访客系统/ScreenShot_2026-04-09_133625_104.png",
-      "智能访客系统/ScreenShot_2026-04-09_133637_029.png",
-      "智能访客系统/ScreenShot_2026-04-09_133652_219.png",
-      "智能访客系统/ScreenShot_2026-04-09_133713_124.png",
-      "智能访客系统/ScreenShot_2026-04-09_133731_412.png",
-      "智能访客系统/ScreenShot_2026-04-09_133809_809.png",
-      "智能访客系统/ScreenShot_2026-04-09_133910_159.png",
-      "智能访客系统/ScreenShot_2026-04-09_133925_407.png",
-      "智能访客系统/ScreenShot_2026-04-09_133939_324.png",
-      "智能访客系统/ScreenShot_2026-04-09_133948_274.png",
-      "智能访客系统/ScreenShot_2026-04-09_134000_346.png",
-      "智能访客系统/ScreenShot_2026-04-09_134009_821.png"
+      { file: "智能访客系统/ui-dashboard.png", caption: "工作台：待审批、在园人数、累计访客和近 7 日趋势" },
+      { file: "智能访客系统/ui-visits.png", caption: "访问记录：预约、签到和审批状态，审批仍走原按钮" },
+      { file: "智能访客系统/ui-questions.png", caption: "题库：园区安全题。生成草稿后需确认才入库" },
+      { file: "智能访客系统/ui-exams.png", caption: "考试记录：分数与作答，不代替放行" },
+      { file: "智能访客系统/ui-assistant.png", caption: "问数：按当日统计回答人数，不改预约和签到" },
+      { file: "智能访客系统/ScreenShot_2026-04-09_133625_104.png", caption: "移动端首页：预约登记、施工登记、电子访客证和访问记录" },
+      { file: "智能访客系统/ScreenShot_2026-04-09_133637_029.png", caption: "移动端预约：个人信息，下一步才进入访客信息和考试" },
+      { file: "智能访客系统/ScreenShot_2026-04-09_133652_219.png", caption: "电子访客证：未授权时不能查看" },
+      { file: "智能访客系统/ScreenShot_2026-04-09_133713_124.png", caption: "移动端访问记录：授权、拒绝和离园状态" },
+      { file: "智能访客系统/ScreenShot_2026-04-09_133731_412.png", caption: "访客详情：审批通过后的入园二维码" }
     ],
     modules: []
   },
   {
     title: "知识问答系统",
     path: "知识问答系统",
+    ai: true,
     architecture: "architecture/知识问答系统.svg",
-    architectureNote: "问答与知识管理经统一认证和网关进入知识服务，先检索资料，再生成回答。",
+    architectureNote: "先从知识库检索资料，再生成回答。统计看板用来看问题分布，方便继续补资料。",
     images: [
       "知识问答系统/ScreenShot_2026-04-09_134601_205.png",
       "知识问答系统/ScreenShot_2026-04-09_134616_119.png",
@@ -126,32 +190,23 @@ const systemsData = [
   {
     title: "设备管理系统",
     path: "设备管理系统",
+    ai: true,
     architecture: "architecture/设备管理系统.svg",
-    architectureNote: "台账、价值分析和经营看板经统一认证和网关进入设备服务。",
+    architectureNote: "台账、报修、保养和审核仍走原业务接口。设备 AI 先给步骤、备件和意见草稿，确认后才写入。",
     images: [
-      "设备管理系统/ScreenShot_2026-04-09_132802_694.png",
-      "设备管理系统/ScreenShot_2026-04-09_132814_913.png",
-      "设备管理系统/ScreenShot_2026-04-09_132824_676.png",
-      "设备管理系统/ScreenShot_2026-04-09_132833_641.png",
-      "设备管理系统/ScreenShot_2026-04-09_132842_850.png",
-      "设备管理系统/ScreenShot_2026-04-09_132851_673.png",
-      "设备管理系统/ScreenShot_2026-04-09_132900_854.png",
-      "设备管理系统/ScreenShot_2026-04-09_132908_775.png",
-      "设备管理系统/ScreenShot_2026-04-09_133024_121.png",
-      "设备管理系统/ScreenShot_2026-04-09_133041_266.png",
-      "设备管理系统/ScreenShot_2026-04-09_133049_873.png",
-      "设备管理系统/ScreenShot_2026-04-09_133105_816.png",
-      "设备管理系统/ScreenShot_2026-04-09_133127_510.png",
-      "设备管理系统/ScreenShot_2026-04-09_133139_218.png",
-      "设备管理系统/ScreenShot_2026-04-09_133210_726.png",
-      "设备管理系统/ScreenShot_2026-04-09_133320_900.png",
-      "设备管理系统/ScreenShot_2026-04-09_133329_803.png",
-      "设备管理系统/ScreenShot_2026-04-09_133352_096.png",
-      "设备管理系统/ScreenShot_2026-04-09_133402_245.png",
-      "设备管理系统/ScreenShot_2026-04-09_133428_391.png",
-      "设备管理系统/ScreenShot_2026-04-09_133440_769.png",
-      "设备管理系统/ScreenShot_2026-04-09_133512_438.png",
-      "设备管理系统/ScreenShot_2026-04-09_133522_565.png"
+      { file: "设备管理系统/ui-dashboard.png", caption: "工作台：设备、领用、报修和闲置的当前数量" },
+      { file: "设备管理系统/ui-equipment.png", caption: "设备列表：在用、在库和报废台账" },
+      { file: "设备管理系统/ui-repair.png", caption: "报修记录：派单、维修建议和验收" },
+      { file: "设备管理系统/ui-maintenance.png", caption: "保养计划：周期、到期和点检草稿入口" },
+      { file: "设备管理系统/ui-assistant.png", caption: "AI 建议：按运维事实写值班说明，确认前不写入" },
+      { file: "设备管理系统/ScreenShot_2026-04-09_133320_900.png", caption: "移动端：按资产管理部门查实验设备" },
+      { file: "设备管理系统/ScreenShot_2026-04-09_133329_803.png", caption: "移动端：按名称、编号或型号搜索" },
+      { file: "设备管理系统/ScreenShot_2026-04-09_133352_096.png", caption: "移动端：待领用设备列表" },
+      { file: "设备管理系统/ScreenShot_2026-04-09_133402_245.png", caption: "移动端：待维修报修单" },
+      { file: "设备管理系统/ScreenShot_2026-04-09_133428_391.png", caption: "移动端：设备详情，可领用、报修或发起闲置" },
+      { file: "设备管理系统/ScreenShot_2026-04-09_133440_769.png", caption: "移动端：填写设备报修" },
+      { file: "设备管理系统/ScreenShot_2026-04-09_133512_438.png", caption: "移动端：发起闲置申请" },
+      { file: "设备管理系统/ScreenShot_2026-04-09_133522_565.png", caption: "移动端：确认领用" }
     ],
     modules: []
   }
@@ -159,71 +214,91 @@ const systemsData = [
 
 const copyMap = {
   千寻智能体平台: {
-    desc: "面向全员的企业智能体工作台。员工从企业微信或千寻网页进入同一套会话，按市场、财务、安全、知识库等分组唤起智能体，回答以流式方式返回。菜单和角色决定谁能使用哪些能力。",
-    features: ["企微与网页同一套智能体", "按业务分组唤起", "意图识别后分发", "Skill、问数与知识库", "菜单和角色控制可见范围"]
+    desc: "面向全员的企业智能体工作台。员工从企业微信或千寻网页进入同一套会话，按市场、财务、安全、知识库等分组唤起智能体，回答以流式方式返回。意图识别之后，分别进入 Skill、问数或知识库。菜单和角色决定谁能使用哪些能力。",
+    features: ["企微与网页同一套智能体", "意图识别后分发", "Skill、问数与知识库", "流式返回答案", "菜单和角色控制可见范围"]
+  },
+  "AI 网关": {
+    desc: "全公司模型调用的统一出口。管理台维护账号池、模型组、用户配额、内容合规和调用日志；业务系统用 API Key 访问对话、嵌入和重排。智能路由用样本向量选模型，相似度不够时按文本长度回退。上游密钥加密后入库，不写进业务代码。",
+    features: ["OpenAI 风格统一接口", "账号池与模型组", "配额与内容合规", "向量相似度智能路由", "调用日志可追溯"]
+  },
+  "业务 API 网关": {
+    desc: "业务流量的统一入口，与模型网关分开。它校验 SSO 凭证，把用户身份交给设备、访客、文件、消息等下游，并提供路由、白名单、限流、熔断、调用轨迹和告警。管理台看的是服务健康和请求，不负责选模型。",
+    features: ["SSO 凭证校验", "用户身份下发", "路由、限流与熔断", "调用轨迹与告警", "与 AI 网关职责分开"]
+  },
+  "CRM 客户关系": {
+    desc: "销售主链路：线索、客户、商机、公海、合同、订单、回款和标讯。页内助手先用业务规则算出优先级、原因和动作，模型只根据这些结果写结论；详情页可以把话术填进跟进，但不会自动保存。没配模型时仍返回规则结果。外部智能体通过只读接口问数，不能认领公海或登记回款。",
+    features: ["规则先算优先级", "模型只写结论和话术", "未配置模型仍可用", "右下角可问数", "外部调用只读"]
+  },
+  "PLM 产品全生命周期": {
+    desc: "管文档、物料、BOM、物料号和工程变更。助手只根据已有分类、差异行、齐套结果和变更记录给建议：文档归类、评审意见、变更缺项、影响说明、BOM 差异说明、齐套处理顺序、CAD 字段映射和通知草稿。建议需要人工确认，不能代替审批、升版或下发。",
+    features: ["文档分类与评审草稿", "变更影响说明", "BOM 差异与齐套建议", "CAD 属性映射", "确认后才保存"]
+  },
+  "SRM 供应商关系": {
+    desc: "采购端和供应商门户分开登录。覆盖准入、寻源定价、订单收货、对账和绩效风险。报价在开标前密封，到期询价和风险预警按规则定时检查。当前不调用模型，避免把投标和拆封交给生成式接口。",
+    features: ["准入到对账闭环", "供应商门户分开会话", "报价开标前密封", "规则预警到期询价", "不把投标交给模型"]
   },
   sso单点登录系统: {
-    desc: "提供统一身份认证、角色权限配置与系统级授权控制，降低多系统登录与权限管理成本。",
-    features: ["统一登录入口", "角色权限管理", "菜单与按钮级授权", "组织级权限隔离"]
+    desc: "千寻、业务系统和网关共用的身份中心。支持域账号、验证码、企微和微软扫码，一次登录后由网关把身份交给下游。它不生成业务答案，但决定谁能打开哪个智能体、哪套菜单。",
+    features: ["一次登录多系统", "域账号与扫码", "角色与菜单授权", "登出后凭证失效", "为智能体提供身份"]
   },
   产品销售系统: {
-    desc: "面向业务与客户的产品门户，支持检索、分类导航、推荐展示与多语言访问。",
-    features: ["产品目录检索", "分类导航", "推荐位管理", "对外展示门户"]
+    desc: "面向客户的产品门户，支持检索、分类导航、推荐展示和多语言访问。目录数据可被问数和知识检索引用，门户本身负责展示，不在页面里直接改写产品资料。",
+    features: ["产品目录检索", "分类导航", "推荐位管理", "多语言对外展示"]
   },
   工具插件系统: {
-    desc: "聚合业务通用能力，支持文件存储管理与消息发送服务，提升系统复用与协同效率。",
-    features: ["统一插件化能力", "子模块独立运作", "可扩展接口体系"]
+    desc: "文件和消息是各业务与智能体共用的底座。文件承接资料、图纸和知识附件；消息负责企微、邮件等通知。助手可以起草内容，真正发出和入库仍走这里的正式接口。",
+    features: ["文件与消息独立部署", "知识资料可入库", "通知模板可复用", "发送留痕"]
   },
   智能访客系统: {
-    desc: "覆盖预约登记、访客凭证、访问记录等访客流程，支持多终端自助与现场管理。",
-    features: ["访客预约登记", "电子访客证", "访问轨迹记录", "移动端友好流程"]
+    desc: "覆盖预约、考试、签到和现场管理。管理端助手只读：可以问当日人数、看门岗简报、概括一条申请的风险、整理拒绝说明、起草考试题。未接通模型时仍返回统计数字。审批、签到和发短信仍由原按钮完成。",
+    features: ["预约考试与签到", "门岗简报与问数", "审批摘要只读", "拒绝说明和题目草稿", "不代替放行"]
   },
   知识问答系统: {
-    desc: "基于知识库与问答流程实现检索增强，提供统计分析、知识管理与智能问答入口。",
-    features: ["知识库管理", "RAG 检索问答", "统计看板", "问题追踪与优化"]
+    desc: "企业资料先入库，再按问题检索后生成回答。管理端维护知识、看提问统计，用来发现答不上的问题并补文档。它是千寻知识库能力的资料与问答入口。",
+    features: ["资料入库", "先检索再回答", "提问统计", "答不上的问题可追踪"]
   },
   设备管理系统: {
-    desc: "实现设备台账、资产分析与价值统计，支持多维度筛选和经营视角的数据看板。",
-    features: ["设备台账管理", "资产价值分析", "部门多维统计", "数据图表看板"]
+    desc: "管设备台账、领用归还、报修、保养、耗材和资产看板。设备 AI 覆盖报修步骤、巡检说明、档案问答、点检草稿、备件推荐、值班说明、分类建议、校准证书摘录和审核意见。这些结果默认只是草稿；派单、扣库存、写入校准和通过审核，都要人确认后走原来的业务接口。",
+    features: ["台账报修与保养", "报修和备件只出草稿", "校准证书摘录", "审核意见不代替审批", "确认后才写入"]
   },
   文件管理: {
-    desc: "提供本地与对象存储的一体化管理，支持文件存储、分享与回收站等基础能力。",
-    features: ["多存储引擎接入", "文件分享", "回收站管理", "控制台监控"]
+    desc: "本地磁盘、MinIO 和阿里云 OSS 统一管理上传、下载、分享和回收站，并支持大文件分片。知识库、PLM 图纸和业务附件都从这里取文件，不在模型侧再存一份原件。",
+    features: ["本地与对象存储", "大文件分片", "分享与回收站", "给知识库和 PLM 提供原件"]
   },
   消息发送平台: {
-    desc: "面向通知场景的发送中枢，支持模板、应用维度统计与发送日志跟踪。",
-    features: ["消息中心", "模板管理", "发送趋势统计", "日志与异常追踪"]
+    desc: "企微、邮件等通知的发送中枢，管模板、素材、发送日志和应用权限。访客短信、设备提醒和变更通知都从这里出去。模型可以起草正文，发送动作仍由业务在确认后调用。",
+    features: ["企微多种消息", "模板与素材", "发送日志", "草稿确认后才发送"]
   }
 };
 
 const valueMetrics = [
   { value: "1", label: "千寻智能体工作台" },
-  { value: "7", label: "纳入汇报的系统" },
-  { value: "1", label: "统一身份入口" },
-  { value: "2", label: "可复用的文件与消息能力" },
-  { value: "全覆盖", label: "每套系统均有架构图" }
+  { value: "12", label: "纳入汇报的系统" },
+  { value: "7", label: "已接入模型或检索的系统" },
+  { value: "2", label: "网关：业务流量与模型调用分开" },
+  { value: "人工确认", label: "助手默认只出草稿" }
 ];
 
 const relationModel = {
   core: "统一数字化平台",
   layers: [
-    { title: "底座能力层", tags: ["SSO单点登录", "API 网关", "组织与角色"] },
-    { title: "智能体层", tags: ["千寻 Web", "企业微信", "意图识别", "Skill / 问数 / 知识库"] },
-    { title: "业务应用层", tags: ["产品销售", "设备管理", "智能访客", "知识问答"] },
-    { title: "支撑服务层", tags: ["文件管理", "消息发送平台", "日志追踪"] }
+    { title: "身份与流量", tags: ["SSO 单点登录", "业务 API 网关", "组织与角色"] },
+    { title: "模型与智能体", tags: ["AI 网关", "千寻", "知识问答", "CRM / PLM / 设备 / 访客助手"] },
+    { title: "业务系统", tags: ["CRM", "PLM", "SRM", "设备", "访客", "产品门户"] },
+    { title: "资料与通知", tags: ["文件管理", "消息发送", "调用日志"] }
   ],
-  flow: "统一身份认证 → 网关转发 → 千寻与业务系统协同 → 文件和消息能力复用"
+  flow: "统一登录 → 业务网关转发 → 业务系统给出事实 → AI 网关调用模型 → 草稿经人工确认后，才写入或通过消息发出"
 };
 
 const timelineData = [
-  { time: "阶段 1", title: "统一身份与权限体系建设", desc: "完成多系统统一登录与角色权限控制，建立平台账号治理基础。" },
-  { time: "阶段 2", title: "核心业务系统接入", desc: "产品销售、设备管理、智能访客等系统完成平台化接入和联动。" },
-  { time: "阶段 3", title: "知识与智能能力升级", desc: "上线知识问答与统计看板，形成检索增强与运营分析能力。" },
-  { time: "阶段 4", title: "工具插件复用与扩展", desc: "落地文件管理与消息发送平台，支撑业务快速扩展与低成本复用。" },
-  { time: "阶段 5", title: "千寻智能体工作台", desc: "企微与网页进入同一套智能体，按意图连接市场洞察、经营问数和知识库，并用菜单与角色管住可见范围。" }
+  { time: "阶段 1", title: "统一身份与业务网关", desc: "SSO 管登录，业务 API 网关校验凭证并把身份交给下游，各系统不再各自做一套入口。" },
+  { time: "阶段 2", title: "核心业务系统", desc: "CRM、PLM、SRM、设备、访客和产品门户分别管销售、研发、采购、资产和接待。" },
+  { time: "阶段 3", title: "文件、消息与知识库", desc: "文件存原件，消息送通知，知识问答先检索资料再回答。" },
+  { time: "阶段 4", title: "千寻工作台", desc: "企微与网页进入同一套智能体，按意图连接 Skill、问数和知识库，并用菜单与角色管住可见范围。" },
+  { time: "阶段 5", title: "业务助手与 AI 网关", desc: "CRM、PLM、设备和访客的助手只根据规则或事实写草稿。模型账号、配额、合规和智能路由收口到 AI 网关。" }
 ];
 
-const ACCESS_KEY = "121";
+const ACCESS_KEY = "116";
 const ACCESS_PASS_KEY = "project_intro_access_passed";
 const REPORT_MODE_KEY = "project_intro_report_mode";
 const EXPORT_MODE_KEY = "project_intro_export_mode";
@@ -332,7 +407,7 @@ function renderOverview() {
     const imgCount = getAllImageCount(system);
     card.classList.toggle("is-flagship", Boolean(system.flagship));
     card.innerHTML = `
-      <p class="overview-kicker">${system.flagship ? "重点汇报" : "业务系统"}</p>
+      <p class="overview-kicker">${system.flagship ? "重点汇报" : system.ai ? "AI 能力" : "业务系统"}</p>
       <h3>${system.title}</h3>
       <p class="overview-desc">${cfg ? cfg.desc : ""}</p>
       <p class="overview-meta">${imgCount} 张界面 · 含架构图</p>
@@ -436,7 +511,7 @@ function renderSystems() {
         <div>
           <div class="section-title">
             <h3>${system.title}</h3>
-            <span class="badge">${system.flagship ? "重点汇报" : `${getAllImageCount(system)} 张界面`}</span>
+            <span class="badge">${system.flagship ? "重点汇报" : system.ai ? "AI 能力" : `${getAllImageCount(system)} 张界面`}</span>
           </div>
           <p class="description">${cfg.desc}</p>
         </div>

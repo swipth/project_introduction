@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="376" viewBox="0 0 1280 376">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2f6fe4"/></marker></defs>
+<rect width="1280" height="376" fill="#f4f7fb"/>
+<text x="640" y="42" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#10233f">业务 API 网关 · 架构</text>
+<text x="640" y="70" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#5c6b80">浏览器先到网关。网关校验登录凭证，把用户身份交给下游，并管住路由、限流和调用轨迹。</text>
+<rect x="36" y="108" width="210" height="134" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="36" y="108" width="210" height="8" rx="4" fill="#0f766e"/>
+<text x="141" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0f766e">入口</text>
+<rect x="50" y="156" width="182" height="70" rx="12" fill="#f8fbff" stroke="#0f766e" stroke-opacity="0.35"/>
+<text x="141" y="198" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">浏览器 / 企微</text>
+<path d="M254 175 H276" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="292" y="108" width="210" height="134" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="292" y="108" width="210" height="8" rx="4" fill="#1d4ed8"/>
+<text x="397" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">认证</text>
+<rect x="306" y="156" width="182" height="70" rx="12" fill="#f8fbff" stroke="#1d4ed8" stroke-opacity="0.35"/>
+<text x="397" y="186" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">SSO 凭证</text>
+<text x="397" y="208" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">网关校验后放行</text>
+<path d="M510 175 H532" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="548" y="108" width="210" height="224" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="548" y="108" width="210" height="8" rx="4" fill="#6d28d9"/>
+<text x="653" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#6d28d9">网关运行时</text>
+<rect x="562" y="156" width="182" height="48" rx="12" fill="#f8fbff" stroke="#6d28d9" stroke-opacity="0.35"/>
+<text x="653" y="186" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">路由与用户头</text>
+<rect x="562" y="214" width="182" height="48" rx="12" fill="#f8fbff" stroke="#6d28d9" stroke-opacity="0.35"/>
+<text x="653" y="244" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">限流与熔断</text>
+<rect x="562" y="272" width="182" height="48" rx="12" fill="#f8fbff" stroke="#6d28d9" stroke-opacity="0.35"/>
+<text x="653" y="302" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">轨迹与告警</text>
+<path d="M766 220 H788" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="804" y="108" width="440" height="224" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="804" y="108" width="440" height="8" rx="4" fill="#b45309"/>
+<text x="1024" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#b45309">下游</text>
+<rect x="822" y="168" width="126" height="120" rx="12" fill="#f8fbff" stroke="#b45309" stroke-opacity="0.35"/>
+<text x="885" y="222" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">设备</text>
+<text x="885" y="246" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">访客 / 消息</text>
+<rect x="964" y="168" width="126" height="120" rx="12" fill="#f8fbff" stroke="#b45309" stroke-opacity="0.35"/>
+<text x="1027" y="222" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">文件</text>
+<text x="1027" y="246" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">知识资料</text>
+<rect x="1106" y="168" width="120" height="120" rx="12" fill="#f8fbff" stroke="#b45309" stroke-opacity="0.35"/>
+<text x="1166" y="222" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">PLM</text>
+<text x="1166" y="246" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">及其他服务</text>
+</svg>

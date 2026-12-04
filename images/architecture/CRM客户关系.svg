@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="376" viewBox="0 0 1280 376">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2f6fe4"/></marker></defs>
+<rect width="1280" height="376" fill="#f4f7fb"/>
+<text x="640" y="42" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#10233f">CRM 客户关系 · 架构</text>
+<text x="640" y="70" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#5c6b80">销售主数据在 CRM。助手先按规则排出优先级，模型只根据这些结果写结论和话术，不直接改业务。</text>
+<rect x="36" y="108" width="210" height="224" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="36" y="108" width="210" height="8" rx="4" fill="#0f766e"/>
+<text x="141" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0f766e">销售工作台</text>
+<rect x="50" y="156" width="182" height="48" rx="12" fill="#f8fbff" stroke="#0f766e" stroke-opacity="0.35"/>
+<text x="141" y="186" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">线索与客户</text>
+<rect x="50" y="214" width="182" height="48" rx="12" fill="#f8fbff" stroke="#0f766e" stroke-opacity="0.35"/>
+<text x="141" y="244" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">商机与合同</text>
+<rect x="50" y="272" width="182" height="48" rx="12" fill="#f8fbff" stroke="#0f766e" stroke-opacity="0.35"/>
+<text x="141" y="302" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">订单与回款</text>
+<path d="M254 220 H276" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="292" y="108" width="250" height="224" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="292" y="108" width="250" height="8" rx="4" fill="#b45309"/>
+<text x="417" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#b45309">规则先算</text>
+<rect x="308" y="164" width="218" height="140" rx="12" fill="#fff8ef" stroke="#b45309" stroke-opacity="0.45"/>
+<text x="417" y="214" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1a2332">优先级 / 原因 / 动作</text>
+<text x="417" y="242" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">今日行动、赢单风险、催收</text>
+<text x="417" y="264" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">未配置模型时仍返回结果</text>
+<path d="M550 220 H572" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="588" y="108" width="250" height="224" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="588" y="108" width="250" height="8" rx="4" fill="#6d28d9"/>
+<text x="713" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#6d28d9">模型只写说明</text>
+<rect x="604" y="164" width="218" height="140" rx="12" fill="#f7f4ff" stroke="#6d28d9" stroke-opacity="0.4"/>
+<text x="713" y="214" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1a2332">结论与话术草稿</text>
+<text x="713" y="242" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">可填入跟进，不自动保存</text>
+<text x="713" y="264" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">右下角可继续问数</text>
+<path d="M846 220 H868" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="884" y="108" width="360" height="224" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="884" y="108" width="360" height="8" rx="4" fill="#15803d"/>
+<text x="1064" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#15803d">对外</text>
+<rect x="902" y="164" width="324" height="140" rx="12" fill="#f8fbff" stroke="#15803d" stroke-opacity="0.35"/>
+<text x="1064" y="214" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1a2332">只读 MCP</text>
+<text x="1064" y="242" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">千寻等外部助手走同一套接口</text>
+<text x="1064" y="264" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">不能认领、回款或改跟进</text>
+</svg>

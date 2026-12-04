@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="376" viewBox="0 0 1280 376">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2f6fe4"/></marker></defs>
+<rect width="1280" height="376" fill="#f4f7fb"/>
+<text x="640" y="42" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#10233f">PLM 产品全生命周期 · 架构</text>
+<text x="640" y="70" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#5c6b80">文档、物料、BOM 和变更是事实来源。助手只根据这些事实起草建议，不批准、不升版、不执行变更。</text>
+<rect x="36" y="108" width="250" height="224" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="36" y="108" width="250" height="8" rx="4" fill="#0f766e"/>
+<text x="161" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0f766e">产品数据</text>
+<rect x="52" y="156" width="218" height="48" rx="12" fill="#f8fbff" stroke="#0f766e" stroke-opacity="0.35"/>
+<text x="161" y="186" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">文档与分类</text>
+<rect x="52" y="214" width="218" height="48" rx="12" fill="#f8fbff" stroke="#0f766e" stroke-opacity="0.35"/>
+<text x="161" y="244" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">物料与 BOM</text>
+<rect x="52" y="272" width="218" height="48" rx="12" fill="#f8fbff" stroke="#0f766e" stroke-opacity="0.35"/>
+<text x="161" y="302" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">变更与图纸映射</text>
+<path d="M294 220 H316" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="332" y="108" width="300" height="224" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="332" y="108" width="300" height="8" rx="4" fill="#b45309"/>
+<text x="482" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#b45309">先取事实</text>
+<rect x="348" y="164" width="268" height="140" rx="12" fill="#fff8ef" stroke="#b45309" stroke-opacity="0.45"/>
+<text x="482" y="210" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1a2332">影响范围 / 齐套 / 差异</text>
+<text x="482" y="238" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">下级物料、图纸、在途工单</text>
+<text x="482" y="260" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">齐套规则先算完再交给模型</text>
+<path d="M640 220 H662" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="678" y="108" width="566" height="224" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="678" y="108" width="566" height="8" rx="4" fill="#6d28d9"/>
+<text x="961" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#6d28d9">PLM 助手只出草稿</text>
+<rect x="696" y="164" width="168" height="140" rx="12" fill="#f7f4ff" stroke="#6d28d9" stroke-opacity="0.4"/>
+<text x="780" y="222" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">分类建议</text>
+<text x="780" y="246" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">评审意见</text>
+<rect x="878" y="164" width="168" height="140" rx="12" fill="#f7f4ff" stroke="#6d28d9" stroke-opacity="0.4"/>
+<text x="962" y="222" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">变更说明</text>
+<text x="962" y="246" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">通知草稿</text>
+<rect x="1060" y="164" width="168" height="140" rx="12" fill="#f7f4ff" stroke="#6d28d9" stroke-opacity="0.4"/>
+<text x="1144" y="222" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#1a2332">CAD 字段</text>
+<text x="1144" y="246" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#5c6b80">人工确认后保存</text>
+</svg>
