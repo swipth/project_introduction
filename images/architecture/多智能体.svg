@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 Z" fill="#2f6fe4"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+</style>
+<rect width="1280" height="520" fill="#f4f7fb"/>
+<text x="640" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#10233f">多智能体 · 架构</text>
+<text x="640" y="66" text-anchor="middle" font-size="13" fill="#5c6b80">门户提问后，调度器按意图调用专业智能体。登录用本系统账号，不经过统一 SSO。</text>
+
+<rect x="24" y="92" width="228" height="400" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="24" y="92" width="228" height="8" rx="4" fill="#0f766e"/>
+<text x="138" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">接入</text>
+<rect x="38" y="148" width="200" height="150" rx="12" fill="#f8fbff" stroke="#0f766e" stroke-opacity="0.35"/>
+<text x="138" y="208" text-anchor="middle" font-size="15" font-weight="700" fill="#1a2332">门户</text>
+<text x="138" y="232" text-anchor="middle" font-size="12" fill="#5c6b80">流式对话、报告导出</text>
+<text x="138" y="252" text-anchor="middle" font-size="12" fill="#5c6b80">定时任务与消息</text>
+<rect x="38" y="314" width="200" height="150" rx="12" fill="#f8fbff" stroke="#0f766e" stroke-opacity="0.35"/>
+<text x="138" y="374" text-anchor="middle" font-size="15" font-weight="700" fill="#1a2332">管理端</text>
+<text x="138" y="398" text-anchor="middle" font-size="12" fill="#5c6b80">智能体配置与评测</text>
+<text x="138" y="418" text-anchor="middle" font-size="12" fill="#5c6b80">会话监控与反馈</text>
+<path d="M252 292 H268" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+<rect x="268" y="92" width="228" height="400" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="268" y="92" width="228" height="8" rx="4" fill="#1d4ed8"/>
+<text x="382" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">进入编排前</text>
+<rect x="282" y="148" width="200" height="100" rx="12" fill="#f8fbff" stroke="#1d4ed8" stroke-opacity="0.35"/>
+<text x="382" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2332">本地登录</text>
+<text x="382" y="214" text-anchor="middle" font-size="12" fill="#5c6b80">httpOnly Cookie</text>
+<rect x="282" y="260" width="200" height="100" rx="12" fill="#f8fbff" stroke="#1d4ed8" stroke-opacity="0.35"/>
+<text x="382" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2332">授权</text>
+<text x="382" y="326" text-anchor="middle" font-size="12" fill="#5c6b80">角色与部门取并集</text>
+<rect x="282" y="372" width="200" height="100" rx="12" fill="#f8fbff" stroke="#1d4ed8" stroke-opacity="0.35"/>
+<text x="382" y="414" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2332">敏感词</text>
+<text x="382" y="438" text-anchor="middle" font-size="12" fill="#5c6b80">拦截，或在回复里打码</text>
+<path d="M496 292 H512" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+<rect x="512" y="92" width="228" height="400" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="512" y="92" width="228" height="8" rx="4" fill="#b45309"/>
+<text x="626" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">调度</text>
+<rect x="526" y="148" width="200" height="100" rx="12" fill="#f8fbff" stroke="#b45309" stroke-opacity="0.35"/>
+<text x="626" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2332">意图解析</text>
+<text x="626" y="214" text-anchor="middle" font-size="12" fill="#5c6b80">调度器不直接答题</text>
+<rect x="526" y="260" width="200" height="100" rx="12" fill="#f8fbff" stroke="#b45309" stroke-opacity="0.35"/>
+<text x="626" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2332">路由</text>
+<text x="626" y="326" text-anchor="middle" font-size="12" fill="#5c6b80">单路执行，或并行汇总</text>
+<rect x="526" y="372" width="200" height="100" rx="12" fill="#f8fbff" stroke="#b45309" stroke-opacity="0.35"/>
+<text x="626" y="414" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2332">质量检查</text>
+<text x="626" y="438" text-anchor="middle" font-size="12" fill="#5c6b80">不足时回到意图再查</text>
+<path d="M740 292 H756" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+<rect x="756" y="92" width="228" height="400" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="756" y="92" width="228" height="8" rx="4" fill="#6d28d9"/>
+<text x="870" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">专业智能体</text>
+<rect x="770" y="148" width="200" height="58" rx="10" fill="#f8fbff" stroke="#6d28d9" stroke-opacity="0.35"/>
+<text x="870" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2332">知识问答</text>
+<text x="870" y="190" text-anchor="middle" font-size="11" fill="#5c6b80">法规与操作规程</text>
+<rect x="770" y="214" width="200" height="58" rx="10" fill="#f8fbff" stroke="#6d28d9" stroke-opacity="0.35"/>
+<text x="870" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2332">违规判定</text>
+<text x="870" y="256" text-anchor="middle" font-size="11" fill="#5c6b80">条款、等级和处罚</text>
+<rect x="770" y="280" width="200" height="58" rx="10" fill="#f8fbff" stroke="#6d28d9" stroke-opacity="0.35"/>
+<text x="870" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2332">风险评估</text>
+<text x="870" y="322" text-anchor="middle" font-size="11" fill="#5c6b80">等级和管控措施</text>
+<rect x="770" y="346" width="200" height="58" rx="10" fill="#f8fbff" stroke="#6d28d9" stroke-opacity="0.35"/>
+<text x="870" y="370" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2332">事故分析</text>
+<text x="870" y="388" text-anchor="middle" font-size="11" fill="#5c6b80">人、机、料、法、环</text>
+<rect x="770" y="412" width="200" height="58" rx="10" fill="#f8fbff" stroke="#6d28d9" stroke-opacity="0.35"/>
+<text x="870" y="436" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2332">报告生成</text>
+<text x="870" y="454" text-anchor="middle" font-size="11" fill="#5c6b80">汇总后导出文件</text>
+<path d="M984 292 H1000" stroke="#2f6fe4" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+<rect x="1000" y="92" width="256" height="400" rx="16" fill="#ffffff" stroke="#e4ebf5"/>
+<rect x="1000" y="92" width="256" height="8" rx="4" fill="#15803d"/>
+<text x="1128" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">共享能力</text>
+<rect x="1014" y="148" width="228" height="100" rx="12" fill="#f8fbff" stroke="#15803d" stroke-opacity="0.35"/>
+<text x="1128" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2332">知识库检索</text>
+<text x="1128" y="214" text-anchor="middle" font-size="12" fill="#5c6b80">先检索，再生成回答</text>
+<rect x="1014" y="260" width="228" height="100" rx="12" fill="#f8fbff" stroke="#15803d" stroke-opacity="0.35"/>
+<text x="1128" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2332">法规与模板</text>
+<text x="1128" y="326" text-anchor="middle" font-size="12" fill="#5c6b80">条款查询、报告渲染</text>
+<rect x="1014" y="372" width="228" height="100" rx="12" fill="#f8fbff" stroke="#15803d" stroke-opacity="0.35"/>
+<text x="1128" y="414" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2332">模型与工具</text>
+<text x="1128" y="438" text-anchor="middle" font-size="12" fill="#5c6b80">通义千问、联网和 MCP</text>
+</svg>

@@ -15,6 +15,24 @@ const systemsData = [
     modules: []
   },
   {
+    title: "多智能体",
+    path: "多智能体",
+    ai: true,
+    architecture: "architecture/多智能体.svg",
+    architectureNote: "门户提问后，调度器只做意图和路由，再调用知识问答、违规判定、风险评估、事故分析或报告生成。登录用本系统账号。",
+    images: [
+      { file: "多智能体/ui-workbench.png", caption: "工作台：待处理评测、执行中任务和当前可用智能体" },
+      { file: "多智能体/ui-agents.png", caption: "Agent 配置：调度器只做路由，五个专业智能体可单独启用" },
+      { file: "多智能体/ui-conversations.png", caption: "会话监控：查看用户、消息数、反馈和任务状态" },
+      { file: "多智能体/ui-eval.png", caption: "智能体评测：用评测集检查自动路由是否命中期望关键词" },
+      { file: "多智能体/ui-dataset.png", caption: "数据集：法规标准和操作规程题目，勾选后可导入评测" },
+      { file: "多智能体/ui-route-memory.png", caption: "路由记忆：相同问题复用上次选中的智能体，停用后重新识别" },
+      { file: "多智能体/ui-sensitive.png", caption: "敏感词：问题和回复都会检查，命中后拦截或打码" },
+      { file: "多智能体/ui-feedback.png", caption: "问题反馈：门户提交的建议和异常，管理端标记处理结果" }
+    ],
+    modules: []
+  },
+  {
     title: "AI 网关",
     path: "AI网关",
     ai: true,
@@ -31,12 +49,12 @@ const systemsData = [
     modules: []
   },
   {
-    title: "业务 API 网关",
-    path: "业务API网关",
-    architecture: "architecture/业务API网关.svg",
+    title: "SSO API 网关",
+    path: "SSOAPI网关",
+    architecture: "architecture/SSOAPI网关.svg",
     architectureNote: "业务请求先到这里。网关校验 SSO 凭证，注入用户身份，再按路由转发到设备、访客、文件、消息等服务。",
     images: [
-      { file: "业务API网关/workbench.png", caption: "管理台：服务路由、限流熔断、请求追踪和运行观测" }
+      { file: "SSOAPI网关/workbench.png", caption: "管理台：服务路由、限流熔断、请求追踪和运行观测" }
     ],
     modules: []
   },
@@ -88,7 +106,7 @@ const systemsData = [
     title: "sso单点登录系统",
     path: "sso单点登录系统",
     architecture: "architecture/sso单点登录系统.svg",
-    architectureNote: "千寻和各业务系统共用这一套登录。认证中心签发凭证，业务网关校验后把身份交给下游。",
+    architectureNote: "千寻和各业务系统共用这一套登录。认证中心签发凭证，SSO API 网关校验后把身份交给下游。",
     images: [
       { file: "sso单点登录系统/ui-dashboard.png", caption: "工作台：注册客户端、用户、授权和今日登录" },
       { file: "sso单点登录系统/ui-clients.png", caption: "客户端：各业务系统的应用标识与状态" },
@@ -113,32 +131,32 @@ const systemsData = [
     modules: []
   },
   {
-    title: "工具插件系统",
-    path: "工具插件系统",
-    architecture: "architecture/工具插件系统.svg",
+    title: "消息发送和文件存储中间件",
+    path: "消息发送和文件存储中间件",
+    architecture: "architecture/消息发送和文件存储中间件.svg",
     architectureNote: "文件保存业务资料和知识附件，消息把通知送到企微和邮件。助手生成的草稿由人确认后，才经消息发出。",
     images: [],
     modules: [
       {
         title: "文件管理",
-        path: "工具插件系统/文件管理",
+        path: "消息发送和文件存储中间件/文件管理",
         images: [
-          { file: "工具插件系统/文件管理/ui-dashboard.png", caption: "工作台：本地、RustFS、MinIO 和 OSS 的文件数量与入口" },
-          { file: "工具插件系统/文件管理/ui-local.png", caption: "本地文件：上传、预览和按目录查看" },
-          { file: "工具插件系统/文件管理/ui-oss.png", caption: "OSS 存储：按路径浏览对象，可上传和下载" },
-          { file: "工具插件系统/文件管理/ui-share.png", caption: "文件分享：有效期、下载次数和分享链接" },
-          { file: "工具插件系统/文件管理/ui-preview.png", caption: "文件预览：图片与 Office 文件，可查看元数据" }
+          { file: "消息发送和文件存储中间件/文件管理/ui-dashboard.png", caption: "工作台：本地、RustFS、MinIO 和 OSS 的文件数量与入口" },
+          { file: "消息发送和文件存储中间件/文件管理/ui-local.png", caption: "本地文件：上传、预览和按目录查看" },
+          { file: "消息发送和文件存储中间件/文件管理/ui-oss.png", caption: "OSS 存储：按路径浏览对象，可上传和下载" },
+          { file: "消息发送和文件存储中间件/文件管理/ui-share.png", caption: "文件分享：有效期、下载次数和分享链接" },
+          { file: "消息发送和文件存储中间件/文件管理/ui-preview.png", caption: "文件预览：图片与 Office 文件，可查看元数据" }
         ]
       },
       {
         title: "消息发送平台",
-        path: "工具插件系统/消息发送平台",
+        path: "消息发送和文件存储中间件/消息发送平台",
         images: [
-          { file: "工具插件系统/消息发送平台/ui-dashboard.png", caption: "工作台：企微、邮件、短信和近 7 日发送情况" },
-          { file: "工具插件系统/消息发送平台/ui-wecom.png", caption: "企微发送：选择应用、接收人和正文后再发出" },
-          { file: "工具插件系统/消息发送平台/ui-templates.png", caption: "模板中心：按应用维护文本、Markdown 和卡片模板" },
-          { file: "工具插件系统/消息发送平台/ui-scenes.png", caption: "场景模板：登录验证、告警等场景对应短信或邮件" },
-          { file: "工具插件系统/消息发送平台/ui-email.png", caption: "邮件发送：选择发件账号和模板，右侧是最近发送结果" }
+          { file: "消息发送和文件存储中间件/消息发送平台/ui-dashboard.png", caption: "工作台：企微、邮件、短信和近 7 日发送情况" },
+          { file: "消息发送和文件存储中间件/消息发送平台/ui-wecom.png", caption: "企微发送：选择应用、接收人和正文后再发出" },
+          { file: "消息发送和文件存储中间件/消息发送平台/ui-templates.png", caption: "模板中心：按应用维护文本、Markdown 和卡片模板" },
+          { file: "消息发送和文件存储中间件/消息发送平台/ui-scenes.png", caption: "场景模板：登录验证、告警等场景对应短信或邮件" },
+          { file: "消息发送和文件存储中间件/消息发送平台/ui-email.png", caption: "邮件发送：选择发件账号和模板，右侧是最近发送结果" }
         ]
       }
     ]
@@ -217,11 +235,15 @@ const copyMap = {
     desc: "面向全员的企业智能体工作台。员工从企业微信或千寻网页进入同一套会话，按市场、财务、安全、知识库等分组唤起智能体，回答以流式方式返回。意图识别之后，分别进入 Skill、问数或知识库。菜单和角色决定谁能使用哪些能力。",
     features: ["企微与网页同一套智能体", "意图识别后分发", "Skill、问数与知识库", "流式返回答案", "菜单和角色控制可见范围"]
   },
+  "多智能体": {
+    desc: "面向安全合规的多智能体。员工在门户提问，调度器只识别意图并路由，不直接回答；再按授权调用知识问答、违规判定、风险评估、事故分析或报告生成。回答可以流式返回，需要报告时可下载 Word、Excel、PDF 或图片。管理端维护智能体、评测集、路由记忆和敏感词，并用角色与部门控制能调用哪些智能体。登录使用本系统账号，不走统一 SSO。",
+    features: ["调度器只路由不答题", "五个专业智能体可并行", "流式回答与报告导出", "评测、路由记忆与敏感词", "角色和部门控制可用范围"]
+  },
   "AI 网关": {
     desc: "全公司模型调用的统一出口。管理台维护账号池、模型组、用户配额、内容合规和调用日志；业务系统用 API Key 访问对话、嵌入和重排。智能路由用样本向量选模型，相似度不够时按文本长度回退。上游密钥加密后入库，不写进业务代码。",
     features: ["OpenAI 风格统一接口", "账号池与模型组", "配额与内容合规", "向量相似度智能路由", "调用日志可追溯"]
   },
-  "业务 API 网关": {
+  "SSO API 网关": {
     desc: "业务流量的统一入口，与模型网关分开。它校验 SSO 凭证，把用户身份交给设备、访客、文件、消息等下游，并提供路由、白名单、限流、熔断、调用轨迹和告警。管理台看的是服务健康和请求，不负责选模型。",
     features: ["SSO 凭证校验", "用户身份下发", "路由、限流与熔断", "调用轨迹与告警", "与 AI 网关职责分开"]
   },
@@ -245,7 +267,7 @@ const copyMap = {
     desc: "面向客户的产品门户，支持检索、分类导航、推荐展示和多语言访问。目录数据可被问数和知识检索引用，门户本身负责展示，不在页面里直接改写产品资料。",
     features: ["产品目录检索", "分类导航", "推荐位管理", "多语言对外展示"]
   },
-  工具插件系统: {
+  消息发送和文件存储中间件: {
     desc: "文件和消息是各业务与智能体共用的底座。文件承接资料、图纸和知识附件；消息负责企微、邮件等通知。助手可以起草内容，真正发出和入库仍走这里的正式接口。",
     features: ["文件与消息独立部署", "知识资料可入库", "通知模板可复用", "发送留痕"]
   },
@@ -273,29 +295,54 @@ const copyMap = {
 
 const valueMetrics = [
   { value: "1", label: "千寻智能体工作台" },
-  { value: "12", label: "纳入汇报的系统" },
-  { value: "7", label: "已接入模型或检索的系统" },
+  { value: "13", label: "纳入汇报的系统" },
+  { value: "8", label: "已接入模型或检索的系统" },
   { value: "2", label: "网关：业务流量与模型调用分开" },
   { value: "人工确认", label: "助手默认只出草稿" }
 ];
 
+const categoryGroups = [
+  {
+    id: "ai-app",
+    title: "AI 应用",
+    titles: ["千寻智能体平台", "AI 网关", "多智能体", "知识问答系统"]
+  },
+  {
+    id: "integration",
+    title: "系统集成",
+    titles: ["sso单点登录系统", "SSO API 网关", "消息发送和文件存储中间件"]
+  },
+  {
+    id: "standard",
+    title: "标准产品",
+    titles: ["CRM 客户关系", "设备管理系统", "智能访客系统", "SRM 供应商关系", "PLM 产品全生命周期", "产品销售系统"]
+  }
+];
+
+function groupedSystems() {
+  const byTitle = new Map(systemsData.map((system) => [system.title, system]));
+  return categoryGroups.map((group) => ({
+    ...group,
+    systems: group.titles.map((title) => byTitle.get(title)).filter(Boolean)
+  }));
+}
+
 const relationModel = {
   core: "统一数字化平台",
   layers: [
-    { title: "身份与流量", tags: ["SSO 单点登录", "业务 API 网关", "组织与角色"] },
-    { title: "模型与智能体", tags: ["AI 网关", "千寻", "知识问答", "CRM / PLM / 设备 / 访客助手"] },
-    { title: "业务系统", tags: ["CRM", "PLM", "SRM", "设备", "访客", "产品门户"] },
-    { title: "资料与通知", tags: ["文件管理", "消息发送", "调用日志"] }
+    { title: "AI 应用", tags: ["千寻", "AI 网关", "多智能体", "知识问答"] },
+    { title: "系统集成", tags: ["SSO 单点登录", "SSO API 网关", "消息发送和文件存储中间件"] },
+    { title: "标准产品", tags: ["CRM", "设备", "访客", "SRM", "PLM", "产品销售"] }
   ],
-  flow: "统一登录 → 业务网关转发 → 业务系统给出事实 → AI 网关调用模型 → 草稿经人工确认后，才写入或通过消息发出"
+  flow: "统一登录 → SSO API 网关转发 → 业务系统给出事实 → AI 网关调用模型 → 草稿经人工确认后，才写入或通过消息发出。多智能体单独登录，由调度器编排专业智能体后直接回答。"
 };
 
 const timelineData = [
-  { time: "阶段 1", title: "统一身份与业务网关", desc: "SSO 管登录，业务 API 网关校验凭证并把身份交给下游，各系统不再各自做一套入口。" },
-  { time: "阶段 2", title: "核心业务系统", desc: "CRM、PLM、SRM、设备、访客和产品门户分别管销售、研发、采购、资产和接待。" },
+  { time: "阶段 1", title: "统一身份与 SSO API 网关", desc: "SSO 管登录，SSO API 网关校验凭证并把身份交给下游，各系统不再各自做一套入口。" },
+  { time: "阶段 2", title: "核心业务系统", desc: "CRM、设备、访客、SRM、PLM 和产品销售分别覆盖销售、资产、接待、采购、研发和产品展示。" },
   { time: "阶段 3", title: "文件、消息与知识库", desc: "文件存原件，消息送通知，知识问答先检索资料再回答。" },
   { time: "阶段 4", title: "千寻工作台", desc: "企微与网页进入同一套智能体，按意图连接 Skill、问数和知识库，并用菜单与角色管住可见范围。" },
-  { time: "阶段 5", title: "业务助手与 AI 网关", desc: "CRM、PLM、设备和访客的助手只根据规则或事实写草稿。模型账号、配额、合规和智能路由收口到 AI 网关。" }
+  { time: "阶段 5", title: "业务助手、多智能体与 AI 网关", desc: "CRM、设备、访客和 PLM 的助手只根据规则或事实写草稿。多智能体按意图协作回答安全合规问题，并用评测和敏感词约束路由与输出。模型账号、配额、合规和智能路由收口到 AI 网关。" }
 ];
 
 const ACCESS_KEY = "116";
@@ -378,11 +425,17 @@ function renderNav() {
 
   const menu = document.createElement("div");
   menu.className = "system-nav-dropdown-menu";
-  systemsData.forEach((system) => {
-    const link = document.createElement("a");
-    link.href = `#${getSectionId(system)}`;
-    link.textContent = system.title;
-    menu.appendChild(link);
+  groupedSystems().forEach((group) => {
+    const label = document.createElement("p");
+    label.className = "system-nav-label";
+    label.textContent = group.title;
+    menu.appendChild(label);
+    group.systems.forEach((system) => {
+      const link = document.createElement("a");
+      link.href = `#${getSectionId(system)}`;
+      link.textContent = system.title;
+      menu.appendChild(link);
+    });
   });
   dropdown.appendChild(menu);
   nav.appendChild(dropdown);
@@ -400,19 +453,32 @@ function renderValue() {
 
 function renderOverview() {
   const grid = document.getElementById("overviewGrid");
-  systemsData.forEach((system) => {
-    const card = document.createElement("article");
-    card.className = "overview-card";
-    const cfg = copyMap[system.title];
-    const imgCount = getAllImageCount(system);
-    card.classList.toggle("is-flagship", Boolean(system.flagship));
-    card.innerHTML = `
-      <p class="overview-kicker">${system.flagship ? "重点汇报" : system.ai ? "AI 能力" : "业务系统"}</p>
-      <h3>${system.title}</h3>
-      <p class="overview-desc">${cfg ? cfg.desc : ""}</p>
-      <p class="overview-meta">${imgCount} 张界面 · 含架构图</p>
-    `;
-    grid.appendChild(card);
+  groupedSystems().forEach((group) => {
+    const block = document.createElement("section");
+    block.className = "category-block";
+    const heading = document.createElement("h3");
+    heading.className = "category-title";
+    heading.textContent = group.title;
+    block.appendChild(heading);
+
+    const cards = document.createElement("div");
+    cards.className = "overview-grid";
+    group.systems.forEach((system) => {
+      const card = document.createElement("article");
+      card.className = "overview-card";
+      const cfg = copyMap[system.title];
+      const imgCount = getAllImageCount(system);
+      card.classList.toggle("is-flagship", Boolean(system.flagship));
+      card.innerHTML = `
+        <p class="overview-kicker">${group.title}</p>
+        <h3>${system.title}</h3>
+        <p class="overview-desc">${cfg ? cfg.desc : ""}</p>
+        <p class="overview-meta">${imgCount} 张界面 · 含架构图</p>
+      `;
+      cards.appendChild(card);
+    });
+    block.appendChild(cards);
+    grid.appendChild(block);
   });
 }
 
@@ -500,7 +566,16 @@ function renderArchitecture(system) {
 function renderSystems() {
   const container = document.getElementById("systemsContainer");
 
-  systemsData.forEach((system) => {
+  groupedSystems().forEach((group) => {
+    const groupSection = document.createElement("section");
+    groupSection.className = "systems-category";
+    groupSection.id = `cat-${group.id}`;
+    const heading = document.createElement("h3");
+    heading.className = "category-title";
+    heading.textContent = group.title;
+    groupSection.appendChild(heading);
+
+  group.systems.forEach((system) => {
     const cfg = copyMap[system.title] || { desc: "系统介绍待补充。", features: [] };
     const article = document.createElement("article");
     article.className = system.flagship ? "system-section is-flagship" : "system-section";
@@ -511,7 +586,7 @@ function renderSystems() {
         <div>
           <div class="section-title">
             <h3>${system.title}</h3>
-            <span class="badge">${system.flagship ? "重点汇报" : system.ai ? "AI 能力" : `${getAllImageCount(system)} 张界面`}</span>
+            <span class="badge">${system.flagship ? "重点汇报" : group.title}</span>
           </div>
           <p class="description">${cfg.desc}</p>
         </div>
@@ -552,7 +627,9 @@ function renderSystems() {
       });
     }
 
-    container.appendChild(article);
+    groupSection.appendChild(article);
+    });
+    container.appendChild(groupSection);
   });
 }
 
