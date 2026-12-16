@@ -312,6 +312,17 @@ body.is-gated .access-gate {
   color: #14345c;
 }
 
+.category-note {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.category-note a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .systems-category {
   margin-bottom: 1.6rem;
 }
@@ -361,6 +372,12 @@ h2 {
   color: rgba(255, 255, 255, 0.94);
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
 .hero-cta {
   display: inline-block;
   background: #f4e7c8;
@@ -369,6 +386,12 @@ h2 {
   font-weight: 600;
   padding: 0.68rem 1.15rem;
   border-radius: 999px;
+}
+
+.hero-cta-ghost {
+  background: transparent;
+  color: #f4e7c8;
+  border: 1px solid rgba(244, 231, 200, 0.75);
 }
 
 .cover-editor {
@@ -469,9 +492,99 @@ h2 {
 }
 
 .value-section,
+.capability-section,
 .relation-section,
 .timeline-section {
   padding: 2.2rem 0;
+}
+
+.capability-section {
+  scroll-margin-top: 90px;
+}
+
+.capability-lead {
+  margin: -0.2rem 0 1rem;
+  max-width: 860px;
+  color: var(--text-soft);
+}
+
+.capability-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.capability-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.85rem 1.3rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid #1d4e89;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1rem 1.1rem 0.95rem;
+}
+
+.capability-kicker {
+  margin: 0 0 0.3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.capability-card h3 {
+  font-size: 1.12rem;
+}
+
+.capability-meta {
+  margin: 0.25rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+}
+
+.capability-meta code,
+.capability-tool code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.82rem;
+  color: #1d4e89;
+}
+
+.capability-block h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.86rem;
+  color: #14345c;
+}
+
+.capability-block ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.capability-block li + li {
+  margin-top: 0.28rem;
+}
+
+.capability-tools {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.15rem;
+  border-top: 1px dashed var(--line);
+}
+
+.capability-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  background: #fbfcff;
+  border-radius: 8px;
+  padding: 0.22rem 0.45rem;
+  color: #31445f;
+  font-size: 0.78rem;
 }
 
 .value-grid {
@@ -968,6 +1081,7 @@ h2 {
 
 .export-mode .value-section,
 .export-mode .overview,
+.export-mode .capability-section,
 .export-mode .relation-section,
 .export-mode .timeline-section,
 .export-mode .systems {
@@ -977,6 +1091,7 @@ h2 {
 .export-mode .system-section,
 .export-mode .value-card,
 .export-mode .overview-card,
+.export-mode .capability-card,
 .export-mode .relation-board,
 .export-mode .timeline-item {
   box-shadow: none;
@@ -1008,7 +1123,8 @@ h2 {
     grid-template-columns: repeat(2, minmax(130px, 1fr));
   }
 
-  .gallery-feature {
+  .gallery-feature,
+  .capability-card {
     grid-template-columns: 1fr;
   }
 
@@ -1101,6 +1217,7 @@ h2 {
 
   .value-section,
   .overview,
+  .capability-section,
   .relation-section,
   .timeline-section,
   .systems {
@@ -1110,10 +1227,15 @@ h2 {
   .system-section,
   .value-card,
   .overview-card,
+  .capability-card,
   .relation-board,
   .timeline-item {
     box-shadow: none;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .capability-card {
+    grid-template-columns: 1fr;
   }
 }

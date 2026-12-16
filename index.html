@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>企业数字化平台与千寻智能体</title>
-  <meta name="description" content="企业数字化平台介绍：千寻智能体、多智能体、AI 网关，以及 CRM、设备、访客、SRM、PLM、产品销售等业务系统。">
+  <meta name="description" content="企业数字化平台介绍：千寻智能体、多智能体、AI 网关，以及 CRM、访客、设备、文件、消息的 MCP 与 Skill。">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body class="is-gated">
@@ -58,8 +58,12 @@
           多智能体处理安全合规：调度器识别意图后，调用知识问答、违规判定、风险评估、事故分析或报告生成。
           CRM、设备、访客和 PLM 的助手只根据规则或业务事实写草稿，确认后才写入。
           模型调用走 AI 网关，业务流量走 SSO API 网关，登录统一走 SSO。多智能体单独使用本系统账号。
+          Skill 与 MCP 同属 AI 应用：CRM 和访客只读问数；设备建议确认后才写入；文件上传和消息发送必须确认后才执行。
         </p>
-        <a href="#sys-千寻智能体平台" class="hero-cta">先看千寻</a>
+        <div class="hero-actions">
+          <a href="#sys-千寻智能体平台" class="hero-cta">先看千寻</a>
+          <a href="#capabilities" class="hero-cta hero-cta-ghost">MCP 与 Skill</a>
+        </div>
         <details class="cover-editor" id="coverEditor">
           <summary>编辑封面</summary>
           <div class="cover-form-grid">
@@ -84,6 +88,14 @@
       <div class="container">
         <h2>系统总览</h2>
         <div class="overview-groups" id="overviewGrid"></div>
+      </div>
+    </section>
+
+    <section class="capability-section" id="capabilities">
+      <div class="container">
+        <h2>AI 应用 · MCP 与 Skill</h2>
+        <p class="capability-lead" id="capabilityLead"></p>
+        <div class="capability-grid" id="capabilityGrid"></div>
       </div>
     </section>
 
